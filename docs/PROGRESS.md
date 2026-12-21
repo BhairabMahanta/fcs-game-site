@@ -86,6 +86,8 @@ learned" section of their pull request.
   `workflow_dispatch`): checkout → Node 20 → `npm test` → configure Pages →
   upload site artifact → deploy. Pages source set to **GitHub Actions**.
 - Live at **https://bhairabmahanta.github.io/fcs-game-site/**.
+- First deploy verified on 2026-12-21: workflow run succeeded, the live shelf
+  renders all three cards, Cabinet 01 opens and Archivo / Archivo Mono load.
 - Labels created for issues/PRs: `game-idea`, `learning`, `bug`, `docs`,
   `good first issue`, `help wanted`.
 
