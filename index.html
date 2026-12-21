@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Scripts only from this site; styles/fonts from this site and Google Fonts. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <script src="js/theme-init.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FCS Arcade — Small games. Free code. No lock.</title>
+  <meta name="description" content="A public arcade by The Free Code Subculture: tiny browser games built in the open by students. Play the shelf, read the source, build the next cabinet." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FCS Arcade" />
+  <meta property="og:title" content="FCS Arcade — Small games. Free code. No lock." />
+  <meta property="og:description" content="Tiny browser games built in the open by students of The Free Code Subculture. Play, read the source, build the next cabinet." />
+  <meta property="og:url" content="https://bhairabmahanta.github.io/fcs-game-site/" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png" />
+  <link rel="apple-touch-icon" href="assets/brand/favicon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Archivo+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/fcs.css" />
+  <link rel="stylesheet" href="css/arcade.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================================================
+       DOCUMENT HEADER — styled after the FCS RFC memo header
+       ============================================================ -->
+  <header class="doc-header">
+    <div class="doc-meta">
+      <div class="doc-meta-col">
+        <span class="doc-meta-label">Working Group</span>
+        <span class="doc-meta-value">The Free Code Subculture</span>
+      </div>
+      <div class="doc-meta-col">
+        <span class="doc-meta-label">Memo</span>
+        <span class="doc-meta-value">FCS Arcade — RFC 0002</span>
+      </div>
+      <div class="doc-meta-col">
+        <span class="doc-meta-label">Repo</span>
+        <span class="doc-meta-value">
+          <a href="https://github.com/BhairabMahanta/fcs-game-site" target="_blank" rel="noopener">fcs-game-site</a>
+        </span>
+      </div>
+      <div class="doc-meta-col">
+        <span class="doc-meta-label">Stack</span>
+        <span class="doc-meta-value">HTML + CSS + JS</span>
+      </div>
+      <div class="doc-meta-col doc-meta-col--status">
+        <span class="doc-meta-label">Status</span>
+        <a class="doc-meta-value status-active" href="#games">Active</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       STICKY NAV
+       ============================================================ -->
+  <nav class="doc-nav" id="doc-nav" aria-label="Primary">
+    <a href="#top" class="nav-brand" aria-label="FCS Arcade home">
+      <img src="assets/brand/favicon-192.png" alt="" class="nav-brand-logo" width="28" height="28" />
+      <span>TFCS</span><span class="nav-brand-sub">/ ARCADE</span>
+      <span class="nav-edition" aria-hidden="true">RFC 0002</span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#games" class="is-active">Games</a></li>
+      <li><a href="#build">Build</a></li>
+      <li>
+        <a href="https://github.com/BhairabMahanta/fcs-game-site/blob/main/docs/LEARNING.md" target="_blank" rel="noopener">
+          Learn <span class="nav-ext" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/BhairabMahanta/fcs-game-site" target="_blank" rel="noopener">
+          GitHub <span class="nav-ext" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://thefreecodesubculture.github.io/fcs-site/" target="_blank" rel="noopener">
+          Main site <span class="nav-ext" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    </ul>
+
+    <button
+      class="theme-toggle"
+      id="theme-toggle"
+      type="button"
+      aria-pressed="false"
+      aria-label="Switch to dark mode"
+    >
+      <span class="theme-toggle-icons" aria-hidden="true">
+        <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="assets/brand/icons.svg#i-moon"></use></svg>
+        <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="assets/brand/icons.svg#i-sun"></use></svg>
+      </span>
+    </button>
+
+    <button
+      class="nav-toggle"
+      id="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="nav-links"
+      aria-label="Toggle navigation"
+    >
+      <svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="assets/brand/icons.svg#i-menu"></use></svg>
+      <svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="assets/brand/icons.svg#i-close"></use></svg>
+    </button>
+  </nav>
+
+  <div class="hazard-strip" aria-hidden="true"></div>
+
+  <main id="main">
+    <!-- ========================================================
+         HERO
+         ======================================================== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-banner">
+          <span class="hero-banner-tag">RFC 0002</span>
+          <span>Public arcade · The Free Code Subculture</span>
+        </p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-line">Small games.</span>
+          <span class="hero-line hero-line--yellow">Free code.</span>
+          <span class="hero-line hero-line--red">No lock.</span>
+        </h1>
+        <p class="hero-sub">
+          A public arcade by The Free Code Subculture. Tiny browser games
+          <strong>built in the open by students</strong> — every cabinet's source
+          is on GitHub, every high score is yours to steal.
+        </p>
+        <div class="hero-actions" aria-label="Primary links">
+          <a class="btn btn-primary btn-slant" href="#games">
+            <span>Insert coin · Browse games <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="btn btn-slab btn-slant" href="#build">
+            <span>Build a game</span>
+          </a>
+        </div>
+        <dl class="hero-ledger">
+          <div>
+            <dt>Format</dt>
+            <dd>Play + learn</dd>
+          </div>
+          <div>
+            <dt>Entry</dt>
+            <dd>Free + public</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>HTML / CSS / JS</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Calling-card collage. Decorative only; the Icarus mark and the
+           text beside it carry the real content. -->
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-slab-black"></div>
+        <figure class="hero-plate">
+          <div class="hero-plate-top">
+            <span>Player 1</span>
+            <span>Ready</span>
+          </div>
+          <img src="assets/brand/fcs-mark.png" alt="" width="692" height="700" />
+          <figcaption class="hero-plate-bottom">
+            <span>The Free Code Subculture</span>
+            <span>★ Free play ★</span>
+          </figcaption>
+        </figure>
+        <span class="hero-burst">1UP</span>
+        <span class="hero-sticker hero-sticker--coin">Insert coin</span>
+        <span class="hero-sticker hero-sticker--red">No paywall</span>
+        <span class="hero-spark hero-spark--one"></span>
+        <span class="hero-spark hero-spark--two"></span>
+      </div>
+    </section>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <!-- ========================================================
+         SECTION 01 — GAME SHELF
+         ======================================================== -->
+    <section class="doc-section" id="games" aria-labelledby="games-title">
+      <div class="section-heading">
+        <h2 id="games-title">
+          <span class="sec-num"><span>01</span></span>
+          Game Shelf
+        </h2>
+      </div>
+      <p class="sec-intro">
+        Every cabinet on this shelf is a small, self-contained website built with
+        plain HTML, CSS and JavaScript. <strong>Pick a playable one</strong>, or
+        claim an open slot and build the next game with us.
+      </p>
+
+      <div class="shelf-bar">
+        <span id="shelf-count"><strong>1</strong> cabinet live</span>
+        <span id="shelf-open" class="shelf-bar-open"><strong>2</strong> slots open</span>
+        <span>Source: <code>js/games.js</code></span>
+      </div>
+
+      <!-- Populated by js/site.js from window.FCS_GAMES (js/games.js). -->
+      <div class="game-grid" id="game-grid" aria-live="polite"></div>
+
+      <noscript>
+        <p class="noscript-note">
+          JavaScript is off, so the shelf cannot draw itself. You can still open
+          <a href="games/guess/">Cabinet 01 — Guess the Number</a> directly.
+        </p>
+      </noscript>
+    </section>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <!-- ========================================================
+         SECTION 02 — BUILD IN PUBLIC
+         ======================================================== -->
+    <section class="doc-section" id="build" aria-labelledby="build-title">
+      <div class="section-heading">
+        <h2 id="build-title">
+          <span class="sec-num"><span>02</span></span>
+          Build in Public
+        </h2>
+      </div>
+      <p class="sec-intro">
+        The arcade is a classroom with cabinets. You do not need to be an expert
+        to start — you need a small idea, a branch and a pull request.
+        <strong>Three steps from zero to shipped.</strong>
+      </p>
+
+      <ol class="step-grid">
+        <li class="step-card">
+          <div class="step-top">
+            <span class="step-num"><span>01</span></span>
+            <span class="tag tag-slab tag-slant"><span>Pick</span></span>
+          </div>
+          <h3>Choose a slot</h3>
+          <p>
+            Browse the open cabinets, or bring an idea of your own — a reflex
+            test, a memory game, a tiny puzzle. Open a Game idea issue so others
+            can cheer, help, or team up.
+          </p>
+          <p class="step-meta">Issue template: Game idea</p>
+        </li>
+
+        <li class="step-card">
+          <div class="step-top">
+            <span class="step-num"><span>02</span></span>
+            <span class="tag tag-yellow tag-slant"><span>Build</span></span>
+          </div>
+          <h3>Build it in a branch</h3>
+          <p>
+            Copy <code>games/_template/</code> into your own folder, then write
+            plain HTML, CSS and JavaScript. The learning path walks you from
+            your first page to a finished, mobile-friendly game.
+          </p>
+          <p class="step-meta">One folder per game · no build step</p>
+        </li>
+
+        <li class="step-card">
+          <div class="step-top">
+            <span class="step-num"><span>03</span></span>
+            <span class="tag tag-red tag-slant"><span>Ship</span></span>
+          </div>
+          <h3>Open a PR and ship</h3>
+          <p>
+            Test on your phone and in both themes, fill in the pull request
+            checklist and ask for a review. Merging to <code>main</code> deploys
+            the arcade automatically through GitHub Pages.
+          </p>
+          <p class="step-meta">Review → merge → live in about a minute</p>
+        </li>
+      </ol>
+
+      <!-- Slab CTA band -->
+      <aside class="cta-band" aria-label="Start building">
+        <div class="cta-band-copy">
+          <p class="cta-kicker">Calling all builders</p>
+          <h3>Grab a slot. Ship a game. Steal the show.</h3>
+          <p>
+            Everything you need lives in the repo: a learning path from first
+            HTML to first deploy, a copyable starter cabinet, a pull request
+            checklist and a public build log. Bring a friend.
+          </p>
+        </div>
+        <div class="cta-band-actions">
+          <a
+            class="btn btn-primary btn-slant"
+            href="https://github.com/BhairabMahanta/fcs-game-site/blob/main/docs/LEARNING.md"
+            target="_blank"
+            rel="noopener"
+          >
+            <span>Start the learning path <span aria-hidden="true">↗</span></span>
+          </a>
+          <a
+            class="btn btn-ghost-light btn-slant"
+            href="https://github.com/BhairabMahanta/fcs-game-site/blob/main/CONTRIBUTING.md"
+            target="_blank"
+            rel="noopener"
+          >
+            <span>Read the contributor guide <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Build log strip -->
+      <div class="log-card">
+        <span class="log-stamp">Latest<br />memo</span>
+        <div>
+          <h3>Build log · 21 Dec 2026</h3>
+          <p>
+            M0–M2 shipped: FCS Arcade theme, game shelf, GitHub Pages deploy,
+            learning path, starter cabinet and the first playable cabinet. Next
+            up: a junior's game in slot 02.
+          </p>
+        </div>
+        <a
+          class="log-link"
+          href="https://github.com/BhairabMahanta/fcs-game-site/blob/main/docs/PROGRESS.md"
+          target="_blank"
+          rel="noopener"
+        >
+          Read the log <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="doc-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/brand/favicon-192.png" alt="" width="40" height="40" />
+          <div>
+            <p class="footer-name">The Free Code Subculture</p>
+            <p class="footer-tagline">Small games. Free code. Play in public.</p>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://thefreecodesubculture.github.io/fcs-site/" target="_blank" rel="noopener">Main site ↗</a>
+          <a href="https://github.com/BhairabMahanta/fcs-game-site" target="_blank" rel="noopener">Source ↗</a>
+          <a href="https://github.com/BhairabMahanta/fcs-game-site/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute ↗</a>
+          <a href="https://github.com/BhairabMahanta/fcs-game-site/blob/main/docs/LEARNING.md" target="_blank" rel="noopener">Learning path ↗</a>
+          <a href="https://github.com/BhairabMahanta/fcs-game-site/blob/main/docs/PROGRESS.md" target="_blank" rel="noopener">Build log ↗</a>
+          <a href="https://github.com/TheFreeCodeSubculture" target="_blank" rel="noopener">GitHub org ↗</a>
+        </nav>
+      </div>
+
+      <p class="footer-quote">“No great thing is created suddenly.” — Epictetus</p>
+
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> The Free Code Subculture. Play must stay public.</span>
+        <span>Set in Archivo &amp; Archivo Mono · HTML, CSS &amp; JS — no build step, no tracking.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/games.js" defer></script>
+  <script src="js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <script src="../../js/theme-init.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- TODO: change the title and description to your game's name and one-line pitch. -->
+  <title>Starter Cabinet — FCS Arcade</title>
+  <meta name="description" content="A copy-me starter cabinet for FCS Arcade: one HTML file, one stylesheet, one game script." />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/brand/favicon-192.png" />
+  <link rel="apple-touch-icon" href="../../assets/brand/favicon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Archivo+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Shared FCS brand styles, then your game's own stylesheet. -->
+  <link rel="stylesheet" href="../../css/fcs.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#game">Skip to the game</a>
+  <div class="hazard-strip" aria-hidden="true"></div>
+
+  <!-- Shared game navigation. Keep the back link and theme toggle working. -->
+  <nav class="doc-nav game-nav" aria-label="Game navigation">
+    <a href="../../index.html" class="nav-brand" aria-label="FCS Arcade home">
+      <img src="../../assets/brand/favicon-192.png" alt="" class="nav-brand-logo" width="28" height="28" />
+      <span>TFCS</span><span class="nav-brand-sub">/ ARCADE</span>
+    </a>
+    <div class="game-nav-actions">
+      <a class="nav-back nav-back--optional" href="game.js" target="_blank" rel="noopener">Read the code ↗</a>
+      <a class="nav-back" href="../../index.html"><span aria-hidden="true">←</span> All games</a>
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Switch to dark mode"
+      >
+        <span class="theme-toggle-icons" aria-hidden="true">
+          <svg class="icon icon-moon" aria-hidden="true" focusable="false"><use href="../../assets/brand/icons.svg#i-moon"></use></svg>
+          <svg class="icon icon-sun" aria-hidden="true" focusable="false"><use href="../../assets/brand/icons.svg#i-sun"></use></svg>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="game-page" id="main">
+    <!-- TODO: replace the kicker, title, highlight span and intro with your game. -->
+    <header class="game-head">
+      <p class="game-kicker">
+        <span class="game-kicker-tag">Cabinet 0?</span>
+        <span>Genre · play time · players</span>
+      </p>
+      <h1 class="game-title">Starter <span class="game-title-hl">Cabinet</span></h1>
+      <p class="game-intro">
+        This is a working starter game: a tiny tap counter. Copy the folder,
+        rename the copies, and replace the counter with your own idea. Keep the
+        structure — state, rules, render, events — and make it yours.
+      </p>
+    </header>
+
+    <!-- ========================================================
+         YOUR GAME LIVES HERE
+         ======================================================== -->
+    <section class="console" id="game" aria-labelledby="console-title">
+      <div class="console-top">
+        <span class="console-label" id="console-title">Cabinet 0? — Starter Cabinet</span>
+        <span class="console-lamp" id="console-lamp">Ready</span>
+      </div>
+
+      <div class="console-screen">
+        <div class="readout">
+          <p class="readout-label">Readout</p>
+          <!-- JS updates this [role="status"] text; screen readers announce changes. -->
+          <p class="readout-main" id="score" role="status" aria-live="polite">0</p>
+          <p class="readout-sub" id="message">Tap the button to test the starter. Then replace it with your game.</p>
+        </div>
+        <div class="console-side">
+          <div class="slab-box">
+            <p class="side-label">Starter counter</p>
+            <p class="best-value" id="counter">0</p>
+            <p class="best-unit">taps so far</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="console-actions">
+        <button class="btn btn-primary btn-slant" id="action-btn" type="button">
+          <span>Tap me</span>
+        </button>
+        <button class="btn" id="reset-btn" type="button">Reset</button>
+      </div>
+
+      <p class="console-hint" id="console-hint">
+        Controls: click or tap <strong>Tap me</strong>. Press Enter/Space on a
+        focused button too — keyboard players count.
+      </p>
+    </section>
+
+    <!-- TODO: rewrite these three cards for your game. -->
+    <section class="game-notes" aria-label="About this cabinet">
+      <article class="note-card">
+        <span class="note-num">01</span>
+        <div>
+          <h2>How to play</h2>
+          <p>Explain the goal in two sentences, then list the controls.</p>
+        </div>
+      </article>
+      <article class="note-card">
+        <span class="note-num">02</span>
+        <div>
+          <h2>What it teaches</h2>
+          <p>Say what you practised: state, events, canvas, timing, arrays, luck?</p>
+        </div>
+      </article>
+      <article class="note-card">
+        <span class="note-num">03</span>
+        <div>
+          <h2>Built by</h2>
+          <p>Your name or handle, the year, and a link to your pull request.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="doc-footer game-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="../../assets/brand/favicon-192.png" alt="" width="38" height="38" />
+          <div>
+            <p class="footer-name">The Free Code Subculture</p>
+            <p class="footer-tagline">Small games. Free code. Play in public.</p>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../../index.html">← Back to the arcade</a>
+          <a href="../../index.html#build">Build a game</a>
+          <a href="https://thefreecodesubculture.github.io/fcs-site/" target="_blank" rel="noopener">Main site ↗</a>
+          <a href="https://github.com/BhairabMahanta/fcs-game-site" target="_blank" rel="noopener">Source ↗</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 The Free Code Subculture. Play must stay public.</span>
+        <span>Starter cabinet · copy me, rename me, ship me.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/theme.js" defer></script>
+  <script src="game.js" defer></script>
+</body>
+</html>

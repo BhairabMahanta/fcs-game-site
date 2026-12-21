@@ -1,0 +1,572 @@
+/* ====================================================================
+   Cabinet 01 — Guess the Number (style.css)
+   --------------------------------------------------------------------
+   Game-specific styles only. Colours come from ../../css/fcs.css tokens
+   so the cabinet flips with the light/dark theme automatically.
+   ==================================================================== */
+
+.game-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.4rem) var(--page-pad) var(--section-pad);
+}
+
+/* ------------------------------------------------------------------ head */
+.game-head {
+  max-width: 780px;
+  margin: 0 auto 1.6rem;
+}
+
+.game-kicker {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.game-kicker-tag {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  background: var(--red);
+  color: var(--red-ink);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  transform: skewX(-8deg);
+}
+
+.game-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6.4vw, 4.4rem);
+  font-stretch: 116%;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.game-title-hl {
+  display: inline-block;
+  margin-left: 0.06em;
+  padding: 0.02em 0.15em 0.06em;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-1.6deg) skewX(-5deg);
+}
+
+.game-intro {
+  margin-top: 1.1rem;
+  max-width: 60ch;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+/* --------------------------------------------------------------- console */
+.console {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--paper-raised);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  overflow: hidden;
+}
+
+.console-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--slab);
+  color: var(--slab-ink);
+  border-bottom: var(--border-w) solid var(--ink);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.console-label {
+  color: var(--slab-accent);
+}
+
+.console-lamp {
+  padding: 0.18rem 0.5rem;
+  background: var(--accent);
+  color: #000000;
+  border: 2px solid var(--slab-ink);
+  font-size: 0.6rem;
+  white-space: nowrap;
+  transform: skewX(-8deg);
+}
+
+.console[data-state="win"] .console-lamp {
+  background: var(--red);
+  color: var(--red-ink);
+}
+
+.console[data-state="loss"] .console-lamp {
+  background: var(--slab);
+  color: var(--slab-accent);
+  border-color: var(--slab-accent);
+}
+
+/* The readout: yellow halftone screen with black slabs for the counters. */
+.console-screen {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 1.25rem;
+  align-items: stretch;
+  min-height: 185px;
+  padding: 1.2rem 1.2rem 1.15rem;
+  background-color: var(--accent);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.16) 1.5px, transparent 1.7px);
+  background-size: 11px 11px;
+  color: #000000;
+  border-bottom: var(--border-w) solid var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.console-screen::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  right: 27%;
+  width: 34px;
+  height: 160%;
+  background: #d12d2d;
+  border-left: 3px solid #000000;
+  border-right: 3px solid #000000;
+  transform: rotate(23deg);
+  z-index: -1;
+}
+
+.console[data-state="win"] .console-screen {
+  background-color: var(--accent);
+}
+
+.console[data-state="loss"] .console-screen {
+  background-color: var(--red);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.2) 1.5px, transparent 1.7px);
+  color: #fff7e4;
+}
+
+.readout {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.readout-label {
+  margin-bottom: 0.3rem;
+  color: #000000;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.console[data-state="loss"] .readout-label {
+  color: #fff7e4;
+}
+
+.readout-main {
+  max-width: 15ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.4vw, 2.9rem);
+  font-stretch: 115%;
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.readout-sub {
+  margin-top: 0.55rem;
+  max-width: 42ch;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.console-side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.slab-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 6.4rem;
+  padding: 0.65rem 0.6rem 0.6rem;
+  background: #000000;
+  color: #fff7e4;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 #fff7e4;
+  text-align: center;
+}
+
+.side-label {
+  color: #fcce37;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.attempts-count {
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-stretch: 118%;
+  font-weight: 800;
+  line-height: 0.95;
+  color: #fff7e4;
+}
+
+.pip-row {
+  display: flex;
+  gap: 3px;
+  margin-top: 0.45rem;
+  height: 10px;
+}
+
+.pip {
+  width: 6px;
+  height: 10px;
+  background: #fcce37;
+  transform: skewX(-10deg);
+}
+
+.pip.is-used {
+  background: #34312a;
+}
+
+.best-value {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-stretch: 115%;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff7e4;
+}
+
+.best-unit {
+  margin-top: 0.25rem;
+  color: #b3ad9f;
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------- range bar */
+.range {
+  padding: 0.85rem 1.15rem 0.9rem;
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper-raised);
+}
+
+.range-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--ink-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.range-labels span:first-child,
+.range-labels span:last-child {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  letter-spacing: 0;
+}
+
+.range-track {
+  position: relative;
+  height: 16px;
+  margin-top: 0.45rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.range-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent) 0 9px,
+    var(--accent-deep) 9px 11px
+  );
+  border-right: 2px solid var(--ink);
+  transition: left 0.2s ease, width 0.2s ease;
+}
+
+/* ----------------------------------------------------------- guess form */
+.guess-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.7rem;
+  padding: 1rem 1.15rem 0.35rem;
+}
+
+.guess-input {
+  flex: 1 1 130px;
+  min-width: 0;
+  max-width: 180px;
+  padding: 0.45rem 0.7rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: inset 3px 3px 0 var(--halftone);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.guess-input::placeholder {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.guess-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.guess-submit {
+  flex: 0 0 auto;
+}
+
+.guess-reset {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.console-hint {
+  padding: 0 1.15rem 1rem;
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+/* -------------------------------------------------------- guess history */
+.guess-history {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 1.15rem 1.1rem;
+}
+
+.history-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.45rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.history-chip.is-high {
+  background: var(--paper-raised);
+}
+
+.history-chip.is-low {
+  background: var(--accent-soft);
+}
+
+.history-chip.is-win {
+  background: var(--red);
+  color: var(--red-ink);
+}
+
+/* --------------------------------------------------------------- notes */
+.game-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 780px;
+  margin: 2rem auto 0;
+}
+
+.note-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.85rem 0.85rem 0.9rem;
+  background: var(--paper-raised);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.note-num {
+  flex-shrink: 0;
+  padding: 0.12rem 0.32rem;
+  background: var(--slab);
+  color: var(--slab-accent);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.2;
+  transform: skewX(-7deg);
+}
+
+.note-card h2 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.note-card p {
+  margin-top: 0.35rem;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  line-height: 1.52;
+}
+
+.note-card a {
+  color: var(--ink);
+  text-decoration-color: var(--accent-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.note-card code {
+  font-size: 0.86em;
+}
+
+/* -------------------------------------------------------------- footer */
+.game-footer {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------- responsive */
+@media (max-width: 700px) {
+  .console-screen {
+    grid-template-columns: 1fr;
+  }
+
+  .console-screen::before {
+    right: 14%;
+  }
+
+  .console-side {
+    max-width: 100%;
+  }
+
+  .slab-box {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .game-notes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-back--optional {
+    display: none;
+  }
+
+  .console {
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .console-top {
+    font-size: 0.58rem;
+  }
+
+  .console-screen {
+    padding: 1rem 0.9rem;
+    min-height: 0;
+  }
+
+  .range {
+    padding: 0.75rem 0.9rem 0.8rem;
+  }
+
+  .guess-form {
+    padding: 0.85rem 0.9rem 0.3rem;
+    gap: 0.6rem;
+  }
+
+  .guess-input {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .guess-submit {
+    flex: 1 1 auto;
+  }
+
+  .guess-reset {
+    margin-left: 0;
+  }
+
+  .console-hint {
+    padding: 0 0.9rem 0.9rem;
+  }
+
+  .guess-history {
+    padding: 0 0.9rem 0.95rem;
+  }
+
+  .readout-main {
+    font-size: clamp(1.5rem, 7.8vw, 2.15rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .range-fill {
+    transition: none;
+  }
+}
