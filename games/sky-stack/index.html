@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b1040" />
+  <title>Sky Stack — FCS Arcade</title>
+  <meta name="description" content="Sky Stack: a one-tap tower builder. Drop each block as close as you can, chase perfects and climb your own skyline." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/brand/favicon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Everything in this folder is Sky Stack's own theme: sunset sky, candy blocks,
+       rounded type. The arcade shell stays FCS; this game does its own thing. -->
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="sun"></div>
+    <div class="cloud cloud--one"></div>
+    <div class="cloud cloud--two"></div>
+    <div class="cloud cloud--three"></div>
+    <div class="ridge ridge--far"></div>
+    <div class="ridge ridge--near"></div>
+  </div>
+
+  <main class="stage" id="stage">
+    <header class="hud">
+      <a class="back-pill" href="../../index.html" aria-label="Back to FCS Arcade">
+        <span aria-hidden="true">←</span> FCS Arcade
+      </a>
+      <div class="hud-score" aria-live="polite" aria-atomic="true">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="score">0</span>
+      </div>
+      <div class="hud-best">
+        <span class="hud-label">Best</span>
+        <span class="hud-value hud-value--small" id="best">0</span>
+      </div>
+    </header>
+
+    <canvas
+      id="game"
+      class="game-canvas"
+      role="img"
+      aria-label="Sky Stack tower game. Tap anywhere or press Space to drop each sliding block onto the tower."
+    ></canvas>
+
+    <div class="controls" id="controls" hidden>
+      <p class="control-hint" id="control-hint">
+        Tap anywhere or press <kbd>Space</kbd> to drop the block.
+      </p>
+      <button class="drop-btn" id="drop-btn" type="button" aria-label="Drop the block">DROP</button>
+    </div>
+
+    <!-- Start / game-over card. JS swaps the text and stats. -->
+    <div class="overlay" id="overlay" data-screen="start">
+      <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <p class="overlay-kicker" id="overlay-kicker">One-tap minigame</p>
+        <h1 class="overlay-title" id="overlay-title">Sky<br /><span>Stack</span></h1>
+        <p class="overlay-copy" id="overlay-copy">
+          Drop each sliding block as close to the one below as you can. Line it up
+          just right for a <strong>PERFECT</strong> and keep your tower climbing.
+        </p>
+        <div class="overlay-stats" id="overlay-stats" hidden>
+          <div class="stat">
+            <span class="stat-label">Score</span>
+            <span class="stat-value" id="final-score">0</span>
+          </div>
+          <div class="stat stat--best">
+            <span class="stat-label">Best</span>
+            <span class="stat-value" id="final-best">0</span>
+          </div>
+        </div>
+        <p class="overlay-record" id="overlay-record" hidden>New personal best!</p>
+        <button class="overlay-btn" id="overlay-btn" type="button">Start stacking</button>
+        <p class="overlay-foot">No timer. No paywall. One more go?</p>
+      </div>
+    </div>
+
+    <p class="sr-only" id="live-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="game.js" defer></script>
+</body>
+</html>

@@ -6,24 +6,31 @@
  * double-clicked index.html.
  *
  * What it does:
- *   1. Mobile navigation toggle
- *   2. Renders the game shelf from window.FCS_GAMES (js/games.js)
- *   3. Updates the shelf counter, active nav link and footer year
+ *   1. Renders the two shelves from window.FCS_GAMES (js/games.js):
+ *        Featured Games      -> status "featured"
+ *        Show your Creativity -> status "wip"
+ *   2. Updates the shelf counters and the open-floor invitation copy
+ *   3. Mobile navigation + scroll spy + footer year
  * ------------------------------------------------------------------
  */
 (function () {
   "use strict";
 
-  var STATUS_LABELS = {
-    live: "Playable",
-    wip: "In progress",
-    open: "Slot open",
-  };
-
-  var CTA_LABELS = {
-    live: "Play now",
-    wip: "Peek inside",
-    open: "Claim this slot",
+  var STATUS_META = {
+    featured: {
+      label: "Featured",
+      top: "Featured game",
+      cta: "Play now",
+      cardClass: "is-featured",
+      statusClass: "featured",
+    },
+    wip: {
+      label: "In progress",
+      top: "Community build",
+      cta: "Play the build",
+      cardClass: "is-wip",
+      statusClass: "wip",
+    },
   };
 
   function escapeHTML(value) {
@@ -39,29 +46,45 @@
     return escapeHTML(value).replace(/`/g, "&#96;");
   }
 
-  function gameCardHTML(game, index) {
-    var status = STATUS_LABELS[game.status] ? game.status : "open";
-    var isOpen = status === "open";
-    var number = escapeHTML(game.number || String(index + 1).padStart(2, "0"));
+  function safeAccent(value) {
+    return typeof value === "string" && /^#[0-9a-fA-F]{3,8}$/.test(value.trim()) ? value.trim() : "";
+  }
+
+  function safeCoverPath(slug, cover) {
+    if (!slug || typeof cover !== "string" || !cover.trim()) return "";
+    var clean = cover.trim().replace(/\\/g, "/").replace(/^\.\//, "");
+    if (!clean || clean.startsWith("/") || clean.split("/").some(function (part) { return !part || part === "." || part === ".."; })) {
+      return "";
+    }
+    return "games/" + encodeURIComponent(slug) + "/" + clean.split("/").map(encodeURIComponent).join("/");
+  }
+
+  function initialsFor(title) {
+    var words = String(title || "Game").trim().split(/\s+/).filter(Boolean);
+    if (words.length === 0) return "★";
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return (words[0][0] + words[1][0]).toUpperCase();
+  }
+
+  function gameCardHTML(game) {
+    var status = game.status === "featured" ? "featured" : "wip";
+    var meta = STATUS_META[status];
     var slug = typeof game.slug === "string" ? game.slug.trim() : "";
     var tags = Array.isArray(game.tags) ? game.tags.filter(Boolean) : [];
-    var href = !isOpen && slug ? "games/" + encodeURIComponent(slug) + "/" : game.link || "#build";
-    var statusLabel = STATUS_LABELS[status];
-    var cta = CTA_LABELS[status];
-    var arrow = isOpen ? "↓" : "→";
+    var accent = safeAccent(game.accent);
+    var cover = safeCoverPath(slug, game.cover);
+    var styleAttr = accent ? ' style="--card-accent:' + escapeAttribute(accent) + '"' : "";
 
     var plate;
-    if (isOpen) {
+    if (cover) {
       plate =
-        '<div class="game-plate game-plate--open">' +
-        '<span class="game-plate-open-label"><span class="game-plate-plus" aria-hidden="true">+</span>Your game here</span>' +
-        '<span class="game-plate-num" aria-hidden="true">' + number + "</span>" +
+        '<div class="game-plate game-plate--cover" aria-hidden="true">' +
+        '<img src="' + escapeAttribute(cover) + '" alt="" loading="lazy" decoding="async" />' +
         "</div>";
     } else {
-      var plateClass = status === "wip" ? "game-plate--wip" : "game-plate--live";
       plate =
-        '<div class="game-plate ' + plateClass + '">' +
-        '<span class="game-plate-num" aria-hidden="true">' + number + "</span>" +
+        '<div class="game-plate game-plate--fallback' + (status === "wip" ? " game-plate--wip" : "") + '">' +
+        '<span class="game-plate-glyph" aria-hidden="true">' + escapeHTML(initialsFor(game.title)) + "</span>" +
         '<span class="game-plate-tag"><span>' + escapeHTML(tags[0] || "Game") + "</span></span>" +
         "</div>";
     }
@@ -77,54 +100,78 @@
       : "";
 
     return (
-      '<article class="game-card ' + (isOpen ? "is-open" : "is-" + status) + '">' +
-      '<a class="game-card-link" href="' + escapeAttribute(href) + '">' +
-      '<span class="game-status game-status--' + status + '"><span>' + statusLabel + "</span></span>" +
-      '<div class="game-card-top"><span class="game-card-cabinet">Cabinet ' + number + "</span></div>" +
+      '<article class="game-card ' + meta.cardClass + '"' + styleAttr + ">" +
+      '<a class="game-card-link" href="games/' + encodeURIComponent(slug) + '/">' +
+      '<span class="game-status game-status--' + meta.statusClass + '"><span>' + meta.label + "</span></span>" +
+      '<div class="game-card-top"><span>' + meta.top + "</span></div>" +
       plate +
       '<div class="game-card-body">' +
       '<h3 class="game-card-title">' + escapeHTML(game.title || "Untitled game") + "</h3>" +
       '<p class="game-card-blurb">' + escapeHTML(game.blurb || "") + "</p>" +
       '<div class="game-card-meta">' + tagsHTML + authorHTML + "</div>" +
-      '<span class="game-card-cta"><span class="game-card-cta-text">' + cta + "</span>" +
-      '<span class="game-card-arrow" aria-hidden="true">' + arrow + "</span></span>" +
+      '<span class="game-card-cta"><span class="game-card-cta-text">' + meta.cta + "</span>" +
+      '<span class="game-card-arrow" aria-hidden="true">→</span></span>' +
       "</div>" +
       "</a>" +
       "</article>"
     );
   }
 
-  function renderGames() {
-    var grid = document.getElementById("game-grid");
+  function renderShelf(id, games, emptyMessage) {
+    var grid = document.getElementById(id);
     if (!grid) return;
-
-    var games = Array.isArray(window.FCS_GAMES) ? window.FCS_GAMES : [];
-    var liveCount = games.filter(function (game) {
-      return game && game.status === "live";
-    }).length;
-    var openCount = games.filter(function (game) {
-      return game && game.status === "open";
-    }).length;
-
-    var countEl = document.getElementById("shelf-count");
-    if (countEl) {
-      countEl.innerHTML =
-        "<strong>" + liveCount + "</strong> cabinet" + (liveCount === 1 ? "" : "s") + " live";
-    }
-
-    var openEl = document.getElementById("shelf-open");
-    if (openEl) {
-      openEl.innerHTML =
-        "<strong>" + openCount + "</strong> slot" + (openCount === 1 ? "" : "s") + " open";
-    }
-
     if (games.length === 0) {
-      grid.innerHTML =
-        '<p class="game-empty">No cabinets yet. Copy <code>games/_template/</code> and add the first game to <code>js/games.js</code>.</p>';
+      grid.innerHTML = emptyMessage ? '<p class="game-empty">' + escapeHTML(emptyMessage) + "</p>" : "";
       return;
     }
-
     grid.innerHTML = games.map(gameCardHTML).join("");
+  }
+
+  function renderGames() {
+    var games = (Array.isArray(window.FCS_GAMES) ? window.FCS_GAMES : []).filter(function (game) {
+      return game && typeof game.slug === "string" && game.slug.trim();
+    });
+    var featured = games.filter(function (game) {
+      return game.status === "featured";
+    });
+    var wip = games.filter(function (game) {
+      return game.status !== "featured";
+    });
+
+    renderShelf(
+      "featured-grid",
+      featured,
+      "No Featured Games yet. The first approved build will land here soon."
+    );
+    renderShelf(
+      "creative-grid",
+      wip,
+      ""
+    );
+
+    var featuredCount = document.getElementById("featured-count");
+    if (featuredCount) {
+      featuredCount.innerHTML =
+        "<strong>" + featured.length + "</strong> featured " + (featured.length === 1 ? "game" : "games");
+    }
+
+    var creativeCount = document.getElementById("creative-count");
+    if (creativeCount) {
+      creativeCount.innerHTML =
+        "<strong>" + wip.length + "</strong> " + (wip.length === 1 ? "build" : "builds") + " on the floor";
+    }
+
+    // When there are no WIP builds yet, the invitation stays the main event in
+    // Show your Creativity. Once builds arrive, the copy welcomes the next one.
+    var floorTitle = document.querySelector("[data-floor-title]");
+    if (floorTitle) {
+      floorTitle.textContent =
+        wip.length === 0 ? "No builds on the floor yet — be the first." : "The floor is open — add your build next.";
+    }
+    var floorOpen = document.getElementById("floor-open");
+    if (floorOpen) floorOpen.classList.toggle("floor-open--with-builds", wip.length > 0);
+    var creativeGrid = document.getElementById("creative-grid");
+    if (creativeGrid) creativeGrid.hidden = wip.length === 0;
   }
 
   function setupMobileNav() {

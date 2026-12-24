@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Sky Stack cover art: a tower of colourful blocks rising into a sunset sky">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#150a34"/>
+      <stop offset="0.28" stop-color="#2a155e"/>
+      <stop offset="0.52" stop-color="#5a2988"/>
+      <stop offset="0.72" stop-color="#c04588"/>
+      <stop offset="0.88" stop-color="#ff7a59"/>
+      <stop offset="1" stop-color="#ffb15c"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.46" r="0.54">
+      <stop offset="0" stop-color="#fff4bd"/>
+      <stop offset="0.34" stop-color="#ffd166"/>
+      <stop offset="0.68" stop-color="#ff925c"/>
+      <stop offset="1" stop-color="#ff925c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd166" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridgeA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a2278"/>
+      <stop offset="1" stop-color="#34185f"/>
+    </linearGradient>
+    <linearGradient id="ridgeB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#221046"/>
+      <stop offset="1" stop-color="#14092e"/>
+    </linearGradient>
+    <linearGradient id="blockShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.68" stop-color="#1b1040" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1b1040" stop-opacity="0.22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sunset sky -->
+  <rect width="640" height="400" fill="url(#sky)"/>
+
+  <!-- stars -->
+  <g fill="#fff7ea">
+    <circle cx="46" cy="44" r="2" opacity="0.9"/>
+    <circle cx="128" cy="74" r="1.4" opacity="0.7"/>
+    <circle cx="200" cy="34" r="1.8" opacity="0.8"/>
+    <circle cx="286" cy="62" r="1.3" opacity="0.65"/>
+    <circle cx="358" cy="28" r="2" opacity="0.9"/>
+    <circle cx="438" cy="56" r="1.4" opacity="0.7"/>
+    <circle cx="512" cy="36" r="1.9" opacity="0.85"/>
+    <circle cx="586" cy="78" r="1.5" opacity="0.75"/>
+    <circle cx="548" cy="132" r="1.2" opacity="0.6"/>
+    <circle cx="88" cy="128" r="1.2" opacity="0.6"/>
+    <circle cx="398" cy="104" r="1.4" opacity="0.6"/>
+    <path d="M480 112l3.2 7.8 7.8 3.2-7.8 3.2-3.2 7.8-3.2-7.8-7.8-3.2 7.8-3.2z" opacity="0.85"/>
+    <path d="M150 168l2.4 5.8 5.8 2.4-5.8 2.4-2.4 5.8-2.4-5.8-5.8-2.4 5.8-2.4z" opacity="0.7"/>
+  </g>
+
+  <!-- sun + glow -->
+  <circle cx="320" cy="265" r="190" fill="url(#glow)"/>
+  <circle cx="320" cy="265" r="118" fill="url(#sun)"/>
+
+  <!-- clouds -->
+  <g fill="#ffe8de" opacity="0.18">
+    <g transform="translate(54 116)">
+      <rect x="0" y="26" width="132" height="30" rx="15"/>
+      <circle cx="38" cy="26" r="26"/>
+      <circle cx="82" cy="22" r="20"/>
+    </g>
+    <g transform="translate(448 152) scale(0.82)">
+      <rect x="0" y="26" width="142" height="30" rx="15"/>
+      <circle cx="42" cy="26" r="27"/>
+      <circle cx="92" cy="20" r="20"/>
+    </g>
+    <g transform="translate(20 216) scale(0.62)">
+      <rect x="0" y="26" width="132" height="30" rx="15"/>
+      <circle cx="38" cy="26" r="26"/>
+      <circle cx="82" cy="22" r="20"/>
+    </g>
+  </g>
+
+  <!-- distant hills -->
+  <path d="M-40 348 Q90 268 230 330 T500 318 T690 344 L690 420 L-40 420 Z" fill="url(#ridgeA)" opacity="0.72"/>
+  <path d="M-40 375 Q140 320 320 362 T690 358 L690 420 L-40 420 Z" fill="url(#ridgeB)"/>
+
+  <!-- falling sliver -->
+  <g transform="translate(470 250) rotate(24)">
+    <rect x="0" y="0" width="26" height="34" rx="8" fill="#ff9f68" stroke="#1b1040" stroke-width="3"/>
+    <rect x="5" y="5" width="16" height="4" rx="2" fill="#fff" opacity="0.4"/>
+  </g>
+
+  <!-- tower blocks (bottom to top) -->
+  <g stroke="#1b1040" stroke-width="3">
+    <g>
+      <rect x="164" y="344" width="312" height="38" rx="10" fill="#ffd166"/>
+      <rect x="164" y="344" width="312" height="38" rx="10" fill="url(#blockShade)"/>
+      <rect x="176" y="350" width="288" height="5" rx="2.5" fill="#fff" opacity="0.45" stroke="none"/>
+    </g>
+    <g>
+      <rect x="180" y="310" width="274" height="38" rx="10" fill="#ff6b8b"/>
+      <rect x="180" y="310" width="274" height="38" rx="10" fill="url(#blockShade)"/>
+      <rect x="192" y="316" width="250" height="5" rx="2.5" fill="#fff" opacity="0.4" stroke="none"/>
+    </g>
+    <g>
+      <rect x="198" y="276" width="236" height="38" rx="10" fill="#7bdff2"/>
+      <rect x="198" y="276" width="236" height="38" rx="10" fill="url(#blockShade)"/>
+      <rect x="210" y="282" width="212" height="5" rx="2.5" fill="#fff" opacity="0.45" stroke="none"/>
+    </g>
+    <g>
+      <rect x="224" y="242" width="196" height="38" rx="10" fill="#b8f2a0"/>
+      <rect x="224" y="242" width="196" height="38" rx="10" fill="url(#blockShade)"/>
+      <rect x="236" y="248" width="172" height="5" rx="2.5" fill="#fff" opacity="0.45" stroke="none"/>
+    </g>
+    <g>
+      <rect x="248" y="208" width="156" height="38" rx="10" fill="#c7b8ff"/>
+      <rect x="248" y="208" width="156" height="38" rx="10" fill="url(#blockShade)"/>
+      <rect x="260" y="214" width="132" height="5" rx="2.5" fill="#fff" opacity="0.45" stroke="none"/>
+    </g>
+    <g>
+      <rect x="268" y="174" width="118" height="38" rx="10" fill="#ff9f68"/>
+      <rect x="268" y="174" width="118" height="38" rx="10" fill="url(#blockShade)"/>
+      <rect x="280" y="180" width="94" height="5" rx="2.5" fill="#fff" opacity="0.45" stroke="none"/>
+    </g>
+    <g>
+      <rect x="288" y="140" width="82" height="38" rx="10" fill="#f7a8d8"/>
+      <rect x="288" y="140" width="82" height="38" rx="10" fill="url(#blockShade)"/>
+      <rect x="298" y="146" width="62" height="5" rx="2.5" fill="#fff" opacity="0.45" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- moving block above the tower + dotted drop guide -->
+  <g>
+    <line x1="380" y1="130" x2="380" y2="208" stroke="#fff7ea" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 11" opacity="0.8"/>
+    <g transform="rotate(3 420 104)">
+      <rect x="382" y="86" width="96" height="38" rx="10" fill="#ffd166" stroke="#1b1040" stroke-width="3"/>
+      <rect x="382" y="86" width="96" height="38" rx="10" fill="url(#blockShade)"/>
+      <rect x="392" y="92" width="76" height="5" rx="2.5" fill="#fff" opacity="0.5"/>
+    </g>
+  </g>
+</svg>

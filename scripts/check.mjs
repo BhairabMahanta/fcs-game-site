@@ -6,11 +6,16 @@
  *
  * It checks:
  *   - required site and doc files exist
- *   - every game registered in js/games.js has a real folder + files
- *   - every game folder (except games/_template) is registered
+ *   - js/games.js entries are valid (status "featured" or "wip", unique slug,
+ *     title/blurb/author/tags, optional cover exists in the game folder)
+ *   - every registered game has games/<slug>/index.html
+ *   - every folder under games/ (except _template) is registered
  *   - local href/src paths in HTML files point to files that exist
  *   - JavaScript files pass `node --check`
  *   - the FCS brand tokens are still defined in css/fcs.css
+ *
+ * The only hard rule for a game is that it lives in its own folder under
+ * games/ with an index.html — everything inside the folder is free.
  *
  * Run:  npm test   (or: node scripts/check.mjs)
  * ------------------------------------------------------------------
@@ -48,10 +53,6 @@ function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), "utf8");
 }
 
-function toPosix(p) {
-  return p.split(path.sep).join("/");
-}
-
 console.log("\nFCS Arcade checks\n");
 
 /* ------------------------------------------------------------ 1. required files */
@@ -73,8 +74,6 @@ const REQUIRED = [
   "assets/brand/fcs-mark.png",
   "assets/brand/icons.svg",
   "games/_template/index.html",
-  "games/_template/style.css",
-  "games/_template/game.js",
   "games/_template/README.md",
   "docs/LEARNING.md",
   "docs/PROGRESS.md",
@@ -82,6 +81,7 @@ const REQUIRED = [
   ".github/workflows/pages.yml",
   ".github/pull_request_template.md",
   ".github/ISSUE_TEMPLATE/game-idea.md",
+  ".github/ISSUE_TEMPLATE/featured-review.md",
   ".github/ISSUE_TEMPLATE/bug-report.md",
   ".github/ISSUE_TEMPLATE/learning-task.md",
 ];
@@ -104,30 +104,25 @@ try {
 }
 
 const registeredSlugs = new Set();
+let featuredCount = 0;
+let wipCount = 0;
 
 if (Array.isArray(games)) {
-  ok(`js/games.js defines window.FCS_GAMES (${games.length} entries)`);
+  ok(`js/games.js defines window.FCS_GAMES (${games.length} ${games.length === 1 ? "entry" : "entries"})`);
 
-  const numbers = new Set();
   let entriesOk = true;
 
   games.forEach((game, index) => {
     const label = game && game.title ? `"${game.title}"` : `entry #${index + 1}`;
-    const statuses = ["live", "wip", "open"];
-    const statusOk = game && statuses.includes(game.status);
-    if (!statusOk) {
-      entriesOk = false;
-      fail(`${label}: status must be one of ${statuses.join(", ")}`);
-    }
+    const statuses = ["featured", "wip"];
 
-    if (!game || !/^\d{2}$/.test(String(game.number || ""))) {
+    if (!game || !statuses.includes(game.status)) {
       entriesOk = false;
-      fail(`${label}: number must be two digits, e.g. "01"`);
-    } else if (numbers.has(game.number)) {
-      entriesOk = false;
-      fail(`${label}: cabinet number ${game.number} is used twice`);
+      fail(`${label}: status must be "featured" (Featured Games) or "wip" (Show your Creativity)`);
+    } else if (game.status === "featured") {
+      featuredCount += 1;
     } else {
-      numbers.add(game.number);
+      wipCount += 1;
     }
 
     if (!game || typeof game.title !== "string" || !game.title.trim()) {
@@ -138,31 +133,24 @@ if (Array.isArray(games)) {
       entriesOk = false;
       fail(`${label}: blurb is required`);
     }
+    if (!game || typeof game.author !== "string" || !game.author.trim()) {
+      entriesOk = false;
+      fail(`${label}: author is required`);
+    }
     if (!game || !Array.isArray(game.tags) || game.tags.length === 0) {
       entriesOk = false;
-      fail(`${label}: add at least one tag, e.g. ["Logic", "1 min"]`);
+      fail(`${label}: add at least one tag, e.g. ["Arcade", "1 min"]`);
+    }
+    if (game && game.owner !== undefined && typeof game.owner !== "string") {
+      entriesOk = false;
+      fail(`${label}: owner must be a string (e.g. "@your-handle") when present`);
+    }
+    if (game && game.accent !== undefined && (typeof game.accent !== "string" || !/^#[0-9a-fA-F]{3,8}$/.test(game.accent.trim()))) {
+      entriesOk = false;
+      fail(`${label}: accent must be a hex colour like "#ff7a59"`);
     }
 
-    if (!statusOk) return;
-
-    if (game.status === "open") {
-      if (game.slug) {
-        entriesOk = false;
-        fail(`${label}: open slots must have slug: null`);
-      }
-      if (typeof game.link === "string" && game.link.startsWith("#")) {
-        const id = game.link.slice(1);
-        const indexHTML = read("index.html");
-        if (!indexHTML.includes(`id="${id}"`)) {
-          entriesOk = false;
-          fail(`${label}: link "${game.link}" has no matching id="${id}" in index.html`);
-        }
-      }
-      return;
-    }
-
-    // live / wip entries need a real cabinet folder
-    const slug = typeof game.slug === "string" ? game.slug.trim() : "";
+    const slug = game && typeof game.slug === "string" ? game.slug.trim() : "";
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
       entriesOk = false;
       fail(`${label}: slug must be lowercase-with-dashes (got "${slug}")`);
@@ -175,16 +163,42 @@ if (Array.isArray(games)) {
     }
     registeredSlugs.add(slug);
 
-    const requiredGameFiles = ["index.html", "game.js", "style.css", "README.md"];
-    requiredGameFiles.forEach((file) => {
-      if (!exists(`games/${slug}/${file}`)) {
+    if (!exists(`games/${slug}`)) {
+      entriesOk = false;
+      fail(`${label}: missing folder games/${slug}/`);
+      return;
+    }
+    if (!exists(`games/${slug}/index.html`)) {
+      entriesOk = false;
+      fail(`${label}: missing games/${slug}/index.html (the only file a game must have)`);
+    }
+
+    // Optional cover art must stay inside the game's own folder.
+    if (game && game.cover !== undefined) {
+      const cover = typeof game.cover === "string" ? game.cover.trim().replace(/\\/g, "/").replace(/^\.\//, "") : "";
+      const parts = cover.split("/");
+      const valid =
+        !!cover &&
+        !cover.startsWith("/") &&
+        !cover.includes("\0") &&
+        parts.every((part) => part && part !== "." && part !== "..");
+      if (!valid) {
         entriesOk = false;
-        fail(`${label}: missing games/${slug}/${file}`);
+        fail(`${label}: cover must be a relative image path inside games/${slug}/`);
+      } else {
+        const gameDir = path.resolve(ROOT, "games", slug);
+        const coverPath = path.resolve(gameDir, cover);
+        if (!coverPath.startsWith(gameDir + path.sep) || !fs.existsSync(coverPath)) {
+          entriesOk = false;
+          fail(`${label}: cover image games/${slug}/${cover} does not exist`);
+        }
       }
-    });
+    }
   });
 
-  if (entriesOk) ok("every registry entry is valid and has its cabinet files");
+  if (entriesOk) {
+    ok(`every registry entry is valid (${featuredCount} featured, ${wipCount} on Show your Creativity)`);
+  }
 } else if (games !== null) {
   fail("js/games.js must set window.FCS_GAMES to an array");
 }
@@ -199,17 +213,16 @@ if (exists("games")) {
   const unregistered = folders.filter((folder) => !registeredSlugs.has(folder));
   check(
     unregistered.length === 0,
-    `every folder under games/ is registered (${folders.length} cabinet${folders.length === 1 ? "" : "s"})`,
+    `every folder under games/ is registered (${folders.length} ${folders.length === 1 ? "game" : "games"})`,
     `game folder(s) not registered in js/games.js: ${unregistered.join(", ")}`
   );
 
-  // Game folders with incomplete files are reported even if registry failed.
-  folders.forEach((folder) => {
-    ["index.html", "game.js", "style.css", "README.md"].forEach((file) => {
-      if (!exists(`games/${folder}/${file}`)) {
-        fail(`games/${folder}: missing ${file}`);
-      }
-    });
+  // A game folder's only hard requirement: an index.html.
+  const allGameFolders = ["_template", ...folders];
+  allGameFolders.forEach((folder) => {
+    if (!exists(`games/${folder}/index.html`)) {
+      fail(`games/${folder}: missing index.html (the entry point for the game)`);
+    }
   });
 }
 
@@ -252,7 +265,7 @@ if (exists("games")) {
   fs.readdirSync(path.join(ROOT, "games"), { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
     .forEach((entry) => {
-      htmlFiles.push(`games/${entry.name}/index.html`);
+      if (exists(`games/${entry.name}/index.html`)) htmlFiles.push(`games/${entry.name}/index.html`);
     });
 }
 htmlFiles.forEach(checkLocalRefs);
@@ -263,13 +276,15 @@ if (exists("games")) {
   fs.readdirSync(path.join(ROOT, "games"), { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
     .forEach((entry) => {
-      jsFiles.push(`games/${entry.name}/game.js`);
+      if (exists(`games/${entry.name}/game.js`)) jsFiles.push(`games/${entry.name}/game.js`);
     });
 }
 
 const syntaxErrors = [];
+let checkedJs = 0;
 jsFiles.forEach((rel) => {
   if (!exists(rel)) return;
+  checkedJs += 1;
   const result = spawnSync(process.execPath, ["--check", path.join(ROOT, rel)], { encoding: "utf8" });
   if (result.status !== 0) {
     syntaxErrors.push(`${rel}: ${(result.stderr || "syntax error").trim().split("\n")[0]}`);
@@ -277,7 +292,7 @@ jsFiles.forEach((rel) => {
 });
 check(
   syntaxErrors.length === 0,
-  `JavaScript syntax OK (${jsFiles.length} files)`,
+  `JavaScript syntax OK (${checkedJs} files)`,
   `JavaScript syntax error(s): ${syntaxErrors.join(" | ")}`
 );
 

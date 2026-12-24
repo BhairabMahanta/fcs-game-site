@@ -1,313 +1,217 @@
 /* ====================================================================
-   Starter cabinet (style.css)
+   Starter folder — replace everything here with your own theme.
    --------------------------------------------------------------------
-   Copy this file with your game folder and restyle the console for your
-   game. Colours come from ../../css/fcs.css tokens (--paper, --ink,
-   --accent, --red, ...) so light and dark themes keep working.
-
-   The layout below is enough for a header, one game console and three
-   note cards. Add your own classes underneath for game-specific pieces.
+   This starter deliberately does NOT use the arcade's FCS styles. It is a
+   blank canvas: pick your colours, fonts, shapes and layout. You can keep
+   separate style.css / game.js files, bundle everything into index.html,
+   or bring in any static front-end tools you like — as long as it runs in
+   a browser from this folder.
    ==================================================================== */
 
-.game-page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: clamp(2rem, 5vw, 3.4rem) var(--page-pad) var(--section-pad);
+:root {
+  --bg: #f4f1ff;
+  --panel: #ffffff;
+  --ink: #171230;
+  --muted: #5d5780;
+  --violet: #6c4cff;
+  --lime: #c8ff4d;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-/* ------------------------------------------------------------------ head */
-.game-head {
-  max-width: 780px;
-  margin: 0 auto 1.6rem;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-.game-kicker {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-bottom: 0.9rem;
-  color: var(--ink-muted);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+html,
+body {
+  margin: 0;
+  min-height: 100%;
 }
 
-.game-kicker-tag {
-  display: inline-block;
-  padding: 0.2rem 0.5rem;
-  background: var(--red);
-  color: var(--red-ink);
-  border: 2px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
-  transform: skewX(-8deg);
-}
-
-.game-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 6.4vw, 4.4rem);
-  font-stretch: 116%;
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-}
-
-.game-title-hl {
-  display: inline-block;
-  margin-left: 0.06em;
-  padding: 0.02em 0.15em 0.06em;
-  background: var(--accent);
-  color: var(--accent-ink);
-  border: var(--border-w) solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-  transform: rotate(-1.6deg) skewX(-5deg);
-}
-
-.game-intro {
-  margin-top: 1.1rem;
-  max-width: 60ch;
-  color: var(--ink-muted);
-  font-size: 0.92rem;
-  line-height: 1.62;
-}
-
-/* --------------------------------------------------------------- console */
-.console {
-  max-width: 780px;
-  margin: 0 auto;
-  background: var(--paper-raised);
-  border: var(--border-w) solid var(--ink);
-  box-shadow: 8px 8px 0 var(--ink);
-  overflow: hidden;
-}
-
-.console-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.55rem 0.85rem;
-  background: var(--slab);
-  color: var(--slab-ink);
-  border-bottom: var(--border-w) solid var(--ink);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.console-label {
-  color: var(--slab-accent);
-}
-
-.console-lamp {
-  padding: 0.18rem 0.5rem;
-  background: var(--accent);
-  color: #000000;
-  border: 2px solid var(--slab-ink);
-  font-size: 0.6rem;
-  white-space: nowrap;
-  transform: skewX(-8deg);
-}
-
-.console-screen {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1rem 1.25rem;
-  align-items: stretch;
-  min-height: 170px;
-  padding: 1.2rem 1.2rem 1.15rem;
-  background-color: var(--accent);
-  background-image: radial-gradient(rgba(0, 0, 0, 0.16) 1.5px, transparent 1.7px);
-  background-size: 11px 11px;
-  color: #000000;
-  border-bottom: var(--border-w) solid var(--ink);
-}
-
-.readout {
-  min-width: 0;
-}
-
-.readout-label {
-  margin-bottom: 0.3rem;
-  color: #000000;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-
-.readout-main {
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 4.6vw, 3rem);
-  font-stretch: 115%;
-  font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-}
-
-.readout-sub {
-  margin-top: 0.5rem;
-  max-width: 42ch;
-  font-size: 0.78rem;
-  font-weight: 500;
-  line-height: 1.45;
-}
-
-.console-side {
-  display: flex;
-  gap: 0.65rem;
-}
-
-.slab-box {
+body {
+  min-height: 100dvh;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(200, 255, 77, 0.65), transparent 32%),
+    radial-gradient(circle at 8% 92%, rgba(108, 76, 255, 0.22), transparent 38%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-width: 6.4rem;
-  padding: 0.65rem 0.6rem 0.6rem;
-  background: #000000;
-  color: #fff7e4;
-  border: 3px solid #000000;
-  box-shadow: 4px 4px 0 #fff7e4;
+}
+
+.back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.back:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.back:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.starter {
+  width: min(100%, 560px);
+  margin: auto;
+  padding: 36px 0 28px;
   text-align: center;
 }
 
-.side-label {
-  color: #fcce37;
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  line-height: 1.25;
+.tag {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 5px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.best-value {
-  margin-top: 0.25rem;
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-stretch: 115%;
-  font-weight: 800;
+h1 {
+  margin: 0;
+  font-size: clamp(44px, 12vw, 78px);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+h1 span {
+  display: inline-block;
+  padding: 0 0.1em 0.04em;
+  background: var(--violet);
+  color: #fff;
+  border-radius: 14px;
+  transform: rotate(-1.5deg);
+  margin-top: 0.08em;
+}
+
+.pitch {
+  max-width: 42ch;
+  margin: 22px auto 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.toy {
+  margin-top: 24px;
+  padding: 22px 20px 20px;
+  border: 2.5px solid var(--ink);
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: 0 7px 0 var(--ink);
+}
+
+.count {
+  margin: 0;
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: -0.06em;
   line-height: 1;
-  color: #fff7e4;
+  color: var(--violet);
+  font-variant-numeric: tabular-nums;
 }
 
-.best-unit {
-  margin-top: 0.25rem;
-  color: #b3ad9f;
-  font-size: 0.52rem;
+.note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.25;
-  text-transform: uppercase;
 }
 
-.console-actions {
+.actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
-  padding: 1rem 1.15rem 0.4rem;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
 }
 
-.console-hint {
-  padding: 0 1.15rem 1rem;
-  color: var(--ink-muted);
-  font-size: 0.7rem;
-  line-height: 1.45;
-}
-
-/* --------------------------------------------------------------- notes */
-.game-notes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  max-width: 780px;
-  margin: 2rem auto 0;
-}
-
-.note-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  padding: 0.85rem 0.85rem 0.9rem;
-  background: var(--paper-raised);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.note-num {
-  flex-shrink: 0;
-  padding: 0.12rem 0.32rem;
-  background: var(--slab);
-  color: var(--slab-accent);
-  font-family: var(--font-display);
-  font-size: 0.78rem;
+.btn {
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
   font-weight: 800;
-  line-height: 1.2;
-  transform: skewX(-7deg);
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
 }
 
-.note-card h2 {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-stretch: 112%;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
-  text-transform: uppercase;
+.btn--primary {
+  background: var(--lime);
 }
 
-.note-card p {
-  margin-top: 0.35rem;
-  color: var(--ink-muted);
-  font-size: 0.75rem;
-  line-height: 1.52;
+.btn:hover {
+  background: #fff9c9;
 }
 
-/* ---------------------------------------------------------- responsive */
-@media (max-width: 700px) {
-  .console-screen {
-    grid-template-columns: 1fr;
-  }
-
-  .console-side {
-    max-width: 100%;
-  }
-
-  .slab-box {
-    flex: 1;
-  }
-
-  .game-notes {
-    grid-template-columns: 1fr;
-  }
+.btn--primary:hover {
+  background: #d8ff70;
 }
 
-@media (max-width: 560px) {
-  .nav-back--optional {
-    display: none;
-  }
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
 
-  .console {
-    box-shadow: 5px 5px 0 var(--ink);
-  }
+.btn:focus-visible,
+.back:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
 
-  .console-screen {
-    padding: 1rem 0.9rem;
-    min-height: 0;
-  }
+.hint {
+  margin: 24px auto 0;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
 
-  .console-actions {
-    padding: 0.85rem 0.9rem 0.3rem;
-  }
+.hint code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(23, 18, 48, 0.08);
+  color: var(--ink);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 11.5px;
+}
 
-  .console-hint {
-    padding: 0 0.9rem 0.9rem;
+@media (prefers-reduced-motion: reduce) {
+  .back,
+  .btn,
+  h1 span {
+    transition: none;
   }
 }

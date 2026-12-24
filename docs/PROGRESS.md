@@ -17,6 +17,79 @@ learned" section of their pull request.
 
 ---
 
+## 2026-12-24 — M3: Featured Games + Show your Creativity (no more slots)
+
+**Shipped**
+
+- Retired the slot system completely — no numbered cabinets, no "open slots",
+  no cap. The arcade now has two shelves driven by `status` in `js/games.js`:
+  - **Featured Games** (`status: "featured"`) — the approved highlight shelf.
+  - **Show your Creativity** (`status: "wip"`) — the open floor where anyone
+    can push a work-in-progress build and the community can play, test and help.
+- New **Sky Stack** Featured Game (`games/sky-stack/`) replaces Guess the
+  Number as the showcase build: a one-tap tower stacker with its own sunset-sky
+  theme, Canvas 2D, PERFECT snaps, falling overhang debris and a local best
+  score. It uses no FCS CSS at all — proof that game folders own their theme.
+- `games/guess/` removed (superseded by Sky Stack); all docs and checks updated.
+- New blank-canvas starter (`games/_template/`) with its own playful lilac/lime
+  demo theme, a back link and a rewritten README: one folder under `games/`,
+  `index.html` as the only required file, full freedom inside.
+- Home page restructured: hero, `01 Featured Games`, `02 Show your
+  Creativity` (with open-floor invitation when empty), `03 Build in Public`
+  (pick folder → push as wip → request Featured), updated CTA and build-log strip.
+- Registry schema updated: `slug`, `title`, `blurb`, `author`, optional `owner`,
+  `status: "wip" | "featured"`, `tags`, optional `cover` (image inside the game
+  folder) and `accent` (hex colour). No `number`, no `open` status.
+- Cards show a game's own `cover` art and `accent` shadow; fallback art uses
+  initials when no cover is supplied.
+- `scripts/check.mjs` relaxed to the new rule set: a game needs only
+  `games/<slug>/index.html`; optional `cover` is validated; statuses are
+  `wip`/`featured`; no numbers or slots.
+- GitHub workflow docs/templates updated: new **Featured review request** issue
+  template; Game idea, Bug report, Learning task and PR template rewritten for
+  the two-shelf model. `CONTRIBUTING.md`, `README.md` and `docs/LEARNING.md`
+  updated (freedom-first rules, WIP → Featured path, ownership).
+- New `featured-review` label on the repo.
+
+**Decisions**
+
+- **Unlimited by design:** every builder gets a folder/slug; every approved game
+  lands on Featured Games. No slots, no queue numbers, no displacement.
+- **Two states only:** `"wip"` (Show your Creativity) and `"featured"`
+  (Featured Games). Hidden/private development is the opt-out: build locally or
+  on a fork and open the PR only when ready.
+- **Folder containment is the only hard rule:** full design and code freedom
+  inside `games/<slug>/`; the FCS brand stays on the arcade shell. The starter
+  and Sky Stack use two different, non-FCS themes to make the freedom obvious.
+- **Featured review is a quality pass, not a style pass:** reviewers check that
+  it runs, plays start-to-finish, is safe/appropriate, and has a README — never
+  that it matches the FCS look.
+- **Static registry stays the source of truth for now**, shaped so the planned
+  FCS backend on Hostinger (accounts/auth, WIP uploads, Featured approvals) can
+  serve the same fields to `js/site.js` later.
+- **Owner field added** for the future auth/approval flow; until then, community
+  PRs to a game need the maker's approval via normal GitHub review.
+
+**Learned**
+
+- With no slots, the hard part for a builder is finishing and polishing, not
+  getting permission — so the site should celebrate rough WIP builds loudly
+  instead of hiding them.
+- Separating the arcade shell from game pages (no shared CSS import) makes game
+  folders truly independent and lets the shelf cards borrow each game's accent
+  and cover art without breaking the FCS theme.
+- Canvas games with normalized positions (`0..1` of the playfield) resize
+  cleanly between phone and desktop.
+
+**Next**
+
+- First community build lands on **Show your Creativity** (status `"wip"`).
+- Wire up the FCS backend on Hostinger: authentication, WIP submissions,
+  Featured review approvals, owner-linked game folders.
+- Add screenshots for the new shelves once a few WIP builds exist.
+
+---
+
 ## 2026-12-21 — M2: Learning path, templates and the first cabinet
 
 **Shipped**
@@ -172,16 +245,18 @@ learned" section of their pull request.
 
 ---
 
-## Open slots and next steps
+## Open floor and next steps
 
-- [ ] **Slot 02** — first junior game (claim via a Game idea issue).
-- [ ] **Slot 03** — second junior game.
+- [ ] First community build on **Show your Creativity** (`status: "wip"`).
 - [ ] Onboard first cohort; enable branch protection (PR + 1 approval, checks).
+- [ ] **FCS backend on Hostinger:** builder accounts/authentication, WIP game
+      uploads, Featured review approvals, owner-linked game folders — serve the
+      same fields `js/site.js` reads from `window.FCS_GAMES`.
 - [ ] Move repo to `TheFreeCodeSubculture` org when ready; update Pages URL and
       GitHub links in `index.html`, footer, README, CONTRIBUTING, docs and issue
       config in one pass.
-- [ ] Add a Playwright smoke check (shelf renders, Cabinet 01 playable, mobile
-      nav, theme toggle) once games multiply.
+- [ ] Add a Playwright smoke check (both shelves render, Sky Stack starts and
+      drops, starter runs, mobile nav, theme toggle) once games multiply.
 - [ ] Add link-preview cards (1200×630) drawn at deploy time, like `fcs-site`.
-- [ ] Consider a small shared high-score helper if several games repeat the same
+- [ ] Optional: shared high-score helper if several games repeat the same
       `localStorage` pattern — only when the duplication is real.

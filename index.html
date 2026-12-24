@@ -7,11 +7,11 @@
   <script src="js/theme-init.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FCS Arcade — Small games. Free code. No lock.</title>
-  <meta name="description" content="A public arcade by The Free Code Subculture: tiny browser games built in the open by students. Play the shelf, read the source, build the next cabinet." />
+  <meta name="description" content="Featured Games to play and Show your Creativity — the open floor of The Free Code Subculture, where anyone can build and share minigames in their own theme." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FCS Arcade" />
-  <meta property="og:title" content="FCS Arcade — Small games. Free code. No lock." />
-  <meta property="og:description" content="Tiny browser games built in the open by students of The Free Code Subculture. Play, read the source, build the next cabinet." />
+  <meta property="og:title" content="FCS Arcade — Featured Games + Show your Creativity" />
+  <meta property="og:description" content="Play Featured Games, or step onto Show your Creativity: an unlimited open floor where anyone can build minigames in their own style. Free code, no lock." />
   <meta property="og:url" content="https://bhairabmahanta.github.io/fcs-game-site/" />
   <meta name="twitter:card" content="summary" />
 
@@ -51,12 +51,12 @@
         </span>
       </div>
       <div class="doc-meta-col">
-        <span class="doc-meta-label">Stack</span>
-        <span class="doc-meta-value">HTML + CSS + JS</span>
+        <span class="doc-meta-label">Shelves</span>
+        <span class="doc-meta-value">Featured + Creative floor</span>
       </div>
       <div class="doc-meta-col doc-meta-col--status">
         <span class="doc-meta-label">Status</span>
-        <a class="doc-meta-value status-active" href="#games">Active</a>
+        <a class="doc-meta-value status-active" href="#featured">Active</a>
       </div>
     </div>
   </header>
@@ -72,7 +72,8 @@
     </a>
 
     <ul class="nav-links" id="nav-links">
-      <li><a href="#games" class="is-active">Games</a></li>
+      <li><a href="#featured" class="is-active">Featured</a></li>
+      <li><a href="#creative">Show your Creativity</a></li>
       <li><a href="#build">Build</a></li>
       <li>
         <a href="https://github.com/BhairabMahanta/fcs-game-site/blob/main/docs/LEARNING.md" target="_blank" rel="noopener">
@@ -127,7 +128,7 @@
       <div class="hero-copy">
         <p class="hero-banner">
           <span class="hero-banner-tag">RFC 0002</span>
-          <span>Public arcade · The Free Code Subculture</span>
+          <span>Featured Games + Show your Creativity</span>
         </p>
         <h1 class="hero-title" id="hero-title">
           <span class="hero-line">Small games.</span>
@@ -135,30 +136,32 @@
           <span class="hero-line hero-line--red">No lock.</span>
         </h1>
         <p class="hero-sub">
-          A public arcade by The Free Code Subculture. Tiny browser games
-          <strong>built in the open by students</strong> — every cabinet's source
-          is on GitHub, every high score is yours to steal.
+          A public arcade by The Free Code Subculture. Play
+          <strong>Featured Games</strong> — finished builds that earned the
+          spotlight — or step onto <strong>Show your Creativity</strong>, the
+          open floor where anyone can push a game while it is still taking
+          shape. Every game keeps its own look.
         </p>
         <div class="hero-actions" aria-label="Primary links">
-          <a class="btn btn-primary btn-slant" href="#games">
-            <span>Insert coin · Browse games <span aria-hidden="true">→</span></span>
+          <a class="btn btn-primary btn-slant" href="#featured">
+            <span>Play Featured Games <span aria-hidden="true">→</span></span>
           </a>
-          <a class="btn btn-slab btn-slant" href="#build">
-            <span>Build a game</span>
+          <a class="btn btn-slab btn-slant" href="#creative">
+            <span>Show your Creativity</span>
           </a>
         </div>
         <dl class="hero-ledger">
           <div>
             <dt>Format</dt>
-            <dd>Play + learn</dd>
+            <dd>Play + build</dd>
           </div>
           <div>
             <dt>Entry</dt>
             <dd>Free + public</dd>
           </div>
           <div>
-            <dt>Stack</dt>
-            <dd>HTML / CSS / JS</dd>
+            <dt>Theme</dt>
+            <dd>100% yours</dd>
           </div>
         </dl>
       </div>
@@ -189,34 +192,36 @@
     <div class="rule" aria-hidden="true"></div>
 
     <!-- ========================================================
-         SECTION 01 — GAME SHELF
+         SECTION 01 — FEATURED GAMES
          ======================================================== -->
-    <section class="doc-section" id="games" aria-labelledby="games-title">
+    <section class="doc-section" id="featured" aria-labelledby="featured-title">
       <div class="section-heading">
-        <h2 id="games-title">
+        <h2 id="featured-title">
           <span class="sec-num"><span>01</span></span>
-          Game Shelf
+          Featured Games
         </h2>
+        <span class="tag tag-red tag-slant section-aside"><span>Approved · ready to play</span></span>
       </div>
       <p class="sec-intro">
-        Every cabinet on this shelf is a small, self-contained website built with
-        plain HTML, CSS and JavaScript. <strong>Pick a playable one</strong>, or
-        claim an open slot and build the next game with us.
+        The highlight shelf. Every game here was built in the open, requested a
+        Featured review and got the nod from the arcade.
+        <strong>Unlimited shelf, zero slots</strong> — press play and enjoy.
+        Each game brings its own theme, so expect a different world every time.
       </p>
 
       <div class="shelf-bar">
-        <span id="shelf-count"><strong>1</strong> cabinet live</span>
-        <span id="shelf-open" class="shelf-bar-open"><strong>2</strong> slots open</span>
+        <span id="featured-count"><strong>1</strong> featured game</span>
+        <span class="shelf-bar-open">Reviewed &amp; approved</span>
         <span>Source: <code>js/games.js</code></span>
       </div>
 
       <!-- Populated by js/site.js from window.FCS_GAMES (js/games.js). -->
-      <div class="game-grid" id="game-grid" aria-live="polite"></div>
+      <div class="game-grid" id="featured-grid" aria-live="polite"></div>
 
       <noscript>
         <p class="noscript-note">
           JavaScript is off, so the shelf cannot draw itself. You can still open
-          <a href="games/guess/">Cabinet 01 — Guess the Number</a> directly.
+          <a href="games/sky-stack/">Sky Stack</a> directly.
         </p>
       </noscript>
     </section>
@@ -224,62 +229,118 @@
     <div class="rule" aria-hidden="true"></div>
 
     <!-- ========================================================
-         SECTION 02 — BUILD IN PUBLIC
+         SECTION 02 — SHOW YOUR CREATIVITY
+         ======================================================== -->
+    <section class="doc-section" id="creative" aria-labelledby="creative-title">
+      <div class="section-heading">
+        <h2 id="creative-title">
+          <span class="sec-num"><span>02</span></span>
+          Show your Creativity
+        </h2>
+        <span class="tag tag-yellow tag-slant section-aside"><span>Open floor · unlimited · your theme</span></span>
+      </div>
+      <p class="sec-intro">
+        No slots, no gate, no house style. Anyone can start a build in a folder
+        of their own under <code>games/</code> and push it while it is still
+        messy — <strong>work-in-progress games show up right here</strong> for
+        everyone to play, test and help with. When the maker feels it is ready,
+        they request a Featured review; once approved, every game gets its
+        spotlight on the shelf above.
+      </p>
+
+      <div class="shelf-bar">
+        <span id="creative-count"><strong>0</strong> builds on the floor</span>
+        <span class="shelf-bar-open">Anyone can build</span>
+        <span>Status: <code>"wip"</code></span>
+      </div>
+
+      <!-- Populated by js/site.js with status: "wip" entries. -->
+      <div class="game-grid" id="creative-grid" aria-live="polite" hidden></div>
+
+      <div class="floor-open" id="floor-open">
+        <div class="floor-open-copy">
+          <p class="floor-open-kicker">The floor is yours</p>
+          <h3 data-floor-title>No builds on the floor yet — be the first.</h3>
+          <p>
+            Pick any unused folder name under <code>games/</code>, build it in
+            whatever style you like, and push it early. As soon as your build is
+            listed with <code>status: "wip"</code>, it appears here — playable by
+            everyone, with room for feedback while you keep building.
+          </p>
+        </div>
+        <div class="floor-open-actions">
+          <a class="btn btn-primary btn-slant" href="#build">
+            <span>Start your build <span aria-hidden="true">↓</span></span>
+          </a>
+          <a class="btn btn-slab btn-slant" href="games/_template/">
+            <span>Peek at the starter <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <!-- ========================================================
+         SECTION 03 — BUILD IN PUBLIC
          ======================================================== -->
     <section class="doc-section" id="build" aria-labelledby="build-title">
       <div class="section-heading">
         <h2 id="build-title">
-          <span class="sec-num"><span>02</span></span>
+          <span class="sec-num"><span>03</span></span>
           Build in Public
         </h2>
       </div>
       <p class="sec-intro">
-        The arcade is a classroom with cabinets. You do not need to be an expert
-        to start — you need a small idea, a branch and a pull request.
-        <strong>Three steps from zero to shipped.</strong>
+        Three steps, no permission slips. The only rule is that your game lives
+        in its own folder under <code>games/</code> — everything inside that
+        folder is yours, theme included. <strong>No slots. Ever.</strong>
       </p>
 
       <ol class="step-grid">
         <li class="step-card">
           <div class="step-top">
             <span class="step-num"><span>01</span></span>
-            <span class="tag tag-slab tag-slant"><span>Pick</span></span>
+            <span class="tag tag-slab tag-slant"><span>Create</span></span>
           </div>
-          <h3>Choose a slot</h3>
+          <h3>Pick your folder</h3>
           <p>
-            Browse the open cabinets, or bring an idea of your own — a reflex
-            test, a memory game, a tiny puzzle. Open a Game idea issue so others
-            can cheer, help, or team up.
+            Choose any unused name and make <code>games/&lt;your-game&gt;/</code>.
+            Copy the starter folder or begin from a blank <code>index.html</code>.
+            Colours, fonts, layout, canvas, code — inside that folder, you make
+            the rules.
           </p>
-          <p class="step-meta">Issue template: Game idea</p>
+          <p class="step-meta">One folder under games/ · unlimited</p>
         </li>
 
         <li class="step-card">
           <div class="step-top">
             <span class="step-num"><span>02</span></span>
-            <span class="tag tag-yellow tag-slant"><span>Build</span></span>
+            <span class="tag tag-yellow tag-slant"><span>Share</span></span>
           </div>
-          <h3>Build it in a branch</h3>
+          <h3>Push it while you build</h3>
           <p>
-            Copy <code>games/_template/</code> into your own folder, then write
-            plain HTML, CSS and JavaScript. The learning path walks you from
-            your first page to a finished, mobile-friendly game.
+            Merge your first working version with <code>status: "wip"</code> in
+            <code>js/games.js</code> and it goes live on Show your Creativity
+            straight away. Keep pushing updates — the community can play the
+            latest build, test it and send ideas while you build.
           </p>
-          <p class="step-meta">One folder per game · no build step</p>
+          <p class="step-meta">status wip → Show your Creativity</p>
         </li>
 
         <li class="step-card">
           <div class="step-top">
             <span class="step-num"><span>03</span></span>
-            <span class="tag tag-red tag-slant"><span>Ship</span></span>
+            <span class="tag tag-red tag-slant"><span>Feature</span></span>
           </div>
-          <h3>Open a PR and ship</h3>
+          <h3>Request Featured</h3>
           <p>
-            Test on your phone and in both themes, fill in the pull request
-            checklist and ask for a review. Merging to <code>main</code> deploys
-            the arcade automatically through GitHub Pages.
+            When your game feels ready, open a Featured review request and a
+            maintainer will play it. Once approved, it moves up to Featured
+            Games — <strong>every approved game gets featured</strong>, with no
+            cap and nothing ever replaced.
           </p>
-          <p class="step-meta">Review → merge → live in about a minute</p>
+          <p class="step-meta">Approved → Featured Games · no cap</p>
         </li>
       </ol>
 
@@ -287,11 +348,12 @@
       <aside class="cta-band" aria-label="Start building">
         <div class="cta-band-copy">
           <p class="cta-kicker">Calling all builders</p>
-          <h3>Grab a slot. Ship a game. Steal the show.</h3>
+          <h3>No slots. No gate. No house style.</h3>
           <p>
-            Everything you need lives in the repo: a learning path from first
-            HTML to first deploy, a copyable starter cabinet, a pull request
-            checklist and a public build log. Bring a friend.
+            Everything you need lives in the repo: a blank-canvas starter
+            folder, a learning path, a pull request checklist and a public build
+            log. Build the game you wish existed — then show it off in your own
+            theme.
           </p>
         </div>
         <div class="cta-band-actions">
@@ -318,11 +380,13 @@
       <div class="log-card">
         <span class="log-stamp">Latest<br />memo</span>
         <div>
-          <h3>Build log · 21 Dec 2026</h3>
+          <h3>Build log · 24 Dec 2026</h3>
           <p>
-            M0–M2 shipped: FCS Arcade theme, game shelf, GitHub Pages deploy,
-            learning path, starter cabinet and the first playable cabinet. Next
-            up: a junior's game in slot 02.
+            M3 shipped: slot system retired. Featured Games + Show your
+            Creativity are live, every game owns its own theme, Sky Stack is the
+            new showcase build, and the starter folder is now a blank canvas.
+            Next: builder accounts, WIP uploads and Featured approvals on the
+            FCS backend.
           </p>
         </div>
         <a
@@ -353,6 +417,7 @@
         <nav class="footer-links" aria-label="Footer">
           <a href="https://thefreecodesubculture.github.io/fcs-site/" target="_blank" rel="noopener">Main site ↗</a>
           <a href="https://github.com/BhairabMahanta/fcs-game-site" target="_blank" rel="noopener">Source ↗</a>
+          <a href="games/_template/">Starter folder</a>
           <a href="https://github.com/BhairabMahanta/fcs-game-site/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute ↗</a>
           <a href="https://github.com/BhairabMahanta/fcs-game-site/blob/main/docs/LEARNING.md" target="_blank" rel="noopener">Learning path ↗</a>
           <a href="https://github.com/BhairabMahanta/fcs-game-site/blob/main/docs/PROGRESS.md" target="_blank" rel="noopener">Build log ↗</a>

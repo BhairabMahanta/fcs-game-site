@@ -1,57 +1,50 @@
 /*
  * js/games.js
  * ------------------------------------------------------------------
- * The single list of cabinets shown on the shelf.
+ * THE registry of games on FCS Arcade. Unlimited entries, no slots,
+ * no numbering. Each entry points at one folder under games/.
+ *
+ * There are two shelves:
+ *   status: "featured"  -> Featured Games (ready, approved highlight shelf)
+ *   status: "wip"       -> Show your Creativity (open floor: playable builds
+ *                          while they are still being made)
  *
  * To add a game:
- *   1. Copy games/_template/ to games/<slug>/
- *   2. Build and test it locally
- *   3. Add one entry below with slug: "<slug>" and status: "live"
+ *   1. Copy games/_template/ to games/<slug>/ and build whatever you like
+ *      inside that folder — your design, your theme, your rules.
+ *   2. Add one entry below with slug: "<slug>" and status: "wip".
+ *   3. When it feels ready, request a Featured review. Once approved,
+ *      status becomes "featured" and it moves to the Featured Games shelf.
  *
  * Fields:
- *   slug    folder name inside games/ (lowercase-with-dashes). Use null
- *           for an empty "slot open" card.
- *   title   cabinet title shown on the card and game page.
+ *   slug    folder name inside games/ (lowercase-with-dashes). Must be unique.
+ *   title   game title shown on the card and page title.
  *   blurb   one or two short sentences for the shelf card.
- *   author  who built it (a name, handle, or team).
- *   status  "live" (playable), "wip" (being built), or "open" (unclaimed).
- *   tags    up to two short labels, e.g. ["Logic", "1 min"].
- *   number  two-digit cabinet number, e.g. "01".
- *   link    optional. Used for an open/wip card that should point
- *           somewhere other than its own game folder (default #build).
+ *   author  who built it (name, handle, or team).
+ *   owner   optional GitHub handle of the maker (used for future accounts /
+ *           approvals when the FCS backend lands).
+ *   status  "wip" | "featured".
+ *   tags    short labels, e.g. ["Arcade", "1 min"].
+ *   cover   optional image inside your game folder, e.g. "cover.svg" —
+ *           shown as the card art so your own theme shines on the shelf.
+ *   accent  optional hex colour for card accents, e.g. "#ff7a59".
+ *
+ * NOTE: This static list is the source of truth while the arcade runs on
+ * GitHub Pages. It is shaped so a future backend (accounts, WIP uploads,
+ * Featured approvals) can serve the same fields to js/site.js.
  * ------------------------------------------------------------------
  */
 window.FCS_GAMES = [
   {
-    slug: "guess",
-    title: "Guess the Number",
+    slug: "sky-stack",
+    title: "Sky Stack",
     blurb:
-      "The cabinet picked a number from 1 to 100. You get ten guesses and a shrinking range. Crack the code.",
-    author: "FCS starter cabinet",
-    status: "live",
-    tags: ["Logic", "1 min"],
-    number: "01",
-  },
-  {
-    slug: null,
-    title: "Slot 02 — Your game",
-    blurb:
-      "An empty cabinet waiting for a builder. Think small, strange and playable — a reflex test, a memory game, a tiny puzzle.",
-    author: "Waiting for a builder",
-    status: "open",
-    tags: ["Open slot"],
-    number: "02",
-    link: "#build",
-  },
-  {
-    slug: null,
-    title: "Slot 03 — Your game",
-    blurb:
-      "Your second chance to leave a mark on the shelf. Copy the starter cabinet, make it yours, and open a pull request.",
-    author: "Waiting for a builder",
-    status: "open",
-    tags: ["Open slot"],
-    number: "03",
-    link: "#build",
+      "One tap, one tower. Drop each sliding block as close as you can, chase PERFECT snaps and see how high your skyline climbs.",
+    author: "FCS Arcade",
+    owner: "@BhairabMahanta",
+    status: "featured",
+    tags: ["Arcade", "1 min"],
+    cover: "cover.svg",
+    accent: "#ff7a59",
   },
 ];

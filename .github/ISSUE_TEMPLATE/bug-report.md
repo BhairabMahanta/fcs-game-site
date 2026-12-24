@@ -1,13 +1,13 @@
 ---
 name: Bug report
-about: Report something broken on the shelf, a cabinet, or the docs
+about: Report something broken on the arcade, in a game, or in the docs
 title: "[Bug] "
 labels: ["bug"]
 ---
 
 ## Where is it?
 
-- **Page or cabinet:** (home page, `games/guess/`, a docs link, …)
+- **Page or game:** (home page, Sky Stack, the starter folder, a docs link, …)
 - **URL if you have it:**
 
 ## What happened?
@@ -28,7 +28,7 @@ What should have happened instead?
 
 - **Device / OS:** (e.g. Android phone, Windows laptop)
 - **Browser and version:**
-- **Light or dark theme:**
+- **Screen width (roughly):**
 
 ## Console errors
 

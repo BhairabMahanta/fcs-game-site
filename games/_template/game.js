@@ -1,72 +1,41 @@
 /*
- * Starter cabinet (game.js)
+ * Starter folder (game.js)
  * ------------------------------------------------------------------
- * A tiny working tap counter that shows the pattern every game on
- * this shelf follows:
+ * A tiny working counter that proves the wiring works. Replace it all.
  *
- *   1. Elements  — grab the pieces of the page you will change
- *   2. State     — one object holds everything the game knows
- *   3. Render    — paint the page from state (no game rules in here)
- *   4. Actions   — change state when the player does something
- *   5. Events    — connect buttons/keys to actions
+ * You are free to structure your game however you like — keep separate
+ * files, put everything in index.html, use a canvas, a framework, a
+ * single button... Inside this folder, you decide.
  *
- * TODO: replace the counter with your game. Keep the pattern:
- *       player input → change state → call render().
- * ------------------------------------------------------------------
+ * This demo only shows one simple pattern:
+ *   elements -> state -> render() -> events -> change state -> render()
  */
 (function () {
   "use strict";
 
-  /* ---------------------------------------------------------- 1. elements */
-  var scoreEl = document.getElementById("score");
-  var messageEl = document.getElementById("message");
-  var counterEl = document.getElementById("counter");
-  var lampEl = document.getElementById("console-lamp");
-  var actionBtn = document.getElementById("action-btn");
-  var resetBtn = document.getElementById("reset-btn");
+  var countEl = document.getElementById("count");
+  var noteEl = document.getElementById("note");
+  var tapBtn = document.getElementById("tap");
+  var resetBtn = document.getElementById("reset");
 
-  /* ------------------------------------------------------------- 2. state */
-  // TODO: replace these fields with your game's state.
-  // Examples: secret number, score, lives, timer, current player, board cells.
-  var state = {
-    taps: 0,
-  };
+  var state = { count: 0 };
 
-  /* ------------------------------------------------------------ 3. render */
-  // Paint the screen from state. Do not decide rules here.
   function render() {
-    var label = state.taps === 1 ? "tap" : "taps";
-    scoreEl.textContent = state.taps + " " + label;
-    counterEl.textContent = String(state.taps);
-    lampEl.textContent = state.taps === 0 ? "Ready" : "Playing";
+    countEl.textContent = String(state.count);
   }
 
-  /* ----------------------------------------------------------- 4. actions */
-  // TODO: write your game rules. Change state, update the message, render().
-  function handleAction() {
-    state.taps += 1;
-
-    if (state.taps === 1) {
-      messageEl.textContent = "Nice — first tap. Now replace this counter with your own game.";
-    } else if (state.taps === 10) {
-      messageEl.textContent = "Ten taps! The starter works. Time to build something stranger.";
-    } else {
-      messageEl.textContent = "Keep tapping — or open game.js and make the rules yours.";
-    }
-
+  tapBtn.addEventListener("click", function () {
+    state.count += 1;
+    noteEl.textContent =
+      state.count === 1 ? "It works. Now replace this with your game." : "Still working. Delete it whenever you're ready.";
     render();
-  }
+  });
 
-  function resetGame() {
-    state.taps = 0;
-    messageEl.textContent = "Counter reset. Swap this demo for your own idea.";
+  resetBtn.addEventListener("click", function () {
+    state.count = 0;
+    noteEl.textContent = "Back to zero. Your game goes here.";
     render();
-  }
+  });
 
-  /* ------------------------------------------------------------ 5. events */
-  actionBtn.addEventListener("click", handleAction);
-  resetBtn.addEventListener("click", resetGame);
-
-  /* Go! */
   render();
 })();

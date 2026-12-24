@@ -1,11 +1,29 @@
-# Starter cabinet — copy me!
+# Starter folder — build anything
 
-This folder is a **working starter game** (a tiny tap counter) and the template
-for every new cabinet in FCS Arcade. Do **not** edit the files inside
-`games/_template/` directly — copy the folder first so the next builder still
-has a clean starting point.
+This folder is a tiny working example with its own theme (a tap counter) so
+you can see a game folder wired up. **Do not edit `games/_template/` itself** —
+copy it, then make the copy yours so the next builder still has a clean start.
 
-## 1. Copy the folder
+## The only rule: stay in your folder
+
+Pick any unused name and make `games/<your-game>/`. Put an `index.html` in it
+and build whatever you want inside:
+
+- **Any theme** — colours, fonts, layout, full-screen canvas, pixel art,
+  brutalist, pastel, whatever fits your game. Nothing has to match the arcade's
+  FCS look. The starter's style is just an example.
+- **Any structure** — keep `index.html` + `style.css` + `game.js`, or put
+  everything in one `index.html`. Extra files, images, audio, fonts, libraries
+  are all fine as long as they live in your folder and run in a browser.
+- **Any idea** — arcade, puzzle, quiz, toy, experiment, story. Small and strange
+  is welcome.
+
+What lives outside your folder (the home page, shelves, shared docs, workflow)
+is maintained by the arcade, not by your game. Keep your files inside
+`games/<slug>/` and add a link back to `../../index.html` so players can find
+the arcade again.
+
+## 1. Copy and rename
 
 From the repo root:
 
@@ -13,95 +31,65 @@ From the repo root:
 cp -r games/_template games/my-game
 ```
 
-On Windows PowerShell:
+Windows PowerShell:
 
 ```powershell
 Copy-Item -Recurse games/_template games/my-game
 ```
 
-Use a short lowercase name with dashes for the folder, e.g. `snake`,
-`memory-grid`, `rock-paper-scissors`. That folder name is the game's `slug`.
+Use lowercase-with-dashes for the folder name (e.g. `sky-stack`, `moon-bakery`,
+`tiny-racers`). That folder name is the game's `slug`.
 
-## 2. Rename the game
+## 2. Build your game
 
-Open each file in `games/my-game/` and replace the starter text:
+Open the files in `games/my-game/` and replace the starter demo. Search for
+`TODO` in `index.html` for the first spots to change, then rewrite
+`style.css` / `game.js` (or delete them and inline your own).
 
-- **`index.html`** — `<title>`, meta description, kicker tag (`Cabinet 0?`),
-  game title, intro, console labels, the three note cards and footer.
-- **`game.js`** — replace the tap-counter state and `handleAction()` with your
-  game rules. Keep the comments' pattern: elements → state → render → actions
-  → events.
-- **`style.css`** — restyle the console for your game. Keep colours as
-  `var(--...)` tokens from `../../css/fcs.css` so dark mode keeps working.
+A few things worth doing (not enforced — just what makes a game pleasant):
 
-Search for `TODO` in the copies — those are the spots to change first.
+- Works on a phone around 360 px wide AND on desktop.
+- Buttons and inputs are reachable by keyboard; a visible `:focus-visible`
+  style helps.
+- Feedback for key moments (score, win/lose) is visible and announced — e.g.
+  `role="status"` / `aria-live="polite"`.
+- Your best score, if you keep one, uses `localStorage` inside `try/catch`.
+- A link back to the arcade: `<a href="../../index.html">← FCS Arcade</a>`.
+- Add a `README.md` in your folder: what the game is, how to play, what you
+  learned, what you want help with.
 
-## 3. The pattern every cabinet uses
+## 3. Register your game
 
-```js
-// 1. Grab the elements you will update
-var scoreEl = document.getElementById("score");
-
-// 2. One state object is the source of truth
-var state = { score: 0, playing: true };
-
-// 3. Paint the screen from state
-function render() {
-  scoreEl.textContent = state.score;
-}
-
-// 4. Change state on player input, then re-render
-function handleAction() {
-  state.score += 1;
-  render();
-}
-
-// 5. Connect events
-button.addEventListener("click", handleAction);
-render();
-```
-
-**Rules of the arcade**
-
-- Plain HTML, CSS and JavaScript only — no frameworks, no build step, no CDN
-  libraries needed for v1.
-- Keep everything inside your `games/<slug>/` folder. Your folder name in
-  `../../` paths stays the same depth as this template, so relative links work
-  as-is.
-- Mobile-first: it must be playable on a 360 px wide phone.
-- Keyboard accessible: use real `<button>`s, labels for inputs, and keep visible
-  focus rings (they come from `fcs.css`).
-- Announce important changes with `role="status"` / `aria-live="polite"`.
-- Both themes: test light and dark with the toggle in the top-right.
-- No tracking, no accounts, no network calls. If you keep a best score, use
-  `localStorage` inside `try/catch`.
-- Original art and sound only (or properly licensed assets credited in your
-  README).
-- Include a `<a href="../../index.html">← All games</a>` way back — it is
-  already in the template nav.
-
-## 4. Register the cabinet on the shelf
-
-Open `js/games.js` and add an entry (or replace an open slot card):
+Open `js/games.js` and add one entry:
 
 ```js
 {
-  slug: "my-game",
+  slug: "my-game",              // must match games/my-game/
   title: "My Game",
-  blurb: "One or two sentences that make someone want to press Play.",
+  blurb: "One or two sentences for the card on the arcade.",
   author: "Your Name",
-  status: "live", // use "wip" while it is still being built
+  owner: "@your-github-handle", // optional for now; there for future accounts
+  status: "wip",                // "wip" = Show your Creativity, "featured" = Featured Games
   tags: ["Arcade", "2 min"],
-  number: "02",
+  // Optional — let your game's personality show on the card:
+  // cover: "cover.svg",        // image inside your game folder
+  // accent: "#ff7a59",         // any CSS hex colour
 },
 ```
 
-Rules for the registry:
+There are **no slots, no numbers and no cap** — add as many entries as there are
+games; just give each one a unique `slug`. `cover` (relative to your game
+folder) and `accent` are optional.
 
-- `slug` must match the folder name under `games/` exactly.
-- `number` is a unique two-digit cabinet number (`"01"`, `"02"`, …).
-- `status` is `"live"`, `"wip"` or `"open"`.
-- `title`, `blurb` and `tags` are shown on the shelf card.
+## 4. Two ways to be on the arcade
+
+| Where | `status` | What it means |
+|-------|----------|---------------|
+| **Show your Creativity** | `"wip"` | Anyone can start here. Merge your first working version early and keep pushing updates — the community can play the latest build, test it and send ideas while you build. It is clearly marked as in progress. |
+| **Featured Games** | `"featured"` | The highlight shelf for ready, approved games. When you feel your game is ready, open a **Featured review request** issue. A maintainer plays it; once approved, they move it to `"featured"` (or you do in the PR that closes the request). Every approved game gets featured — there is no limit. |
+
+You can stay in `"wip"` as long as you like, or skip the open floor and open a
+Featured review request straight away when your game is ready.
 
 ## 5. Test locally
 
@@ -111,41 +99,25 @@ From the repo root:
 python -m http.server 8000
 ```
 
-Then open:
+Open `http://localhost:8000/` and `http://localhost:8000/games/my-game/`, then:
 
-- `http://localhost:8000/` — check your card appears on the shelf
-- `http://localhost:8000/games/my-game/` — play your game
-- Full-screen the browser at a phone width (DevTools → Toggle device toolbar)
-- Toggle light/dark and refresh — no flash of wrong theme, no unstyled pieces
-- Play using only the keyboard
-- Run the repo checks (needs Node 20+):
+- Play a full round: start → win/lose → restart.
+- Check a phone-width viewport (360–390 px) and desktop.
+- Run the repo checks (needs Node 20+): `npm test` — they verify your folder,
+  `index.html`, registry fields and local links.
 
-```bash
-npm test
-```
-
-## 6. Write your game README
-
-In `games/my-game/README.md`, note:
-
-- The game in one paragraph (goal + controls)
-- What you learned or found tricky
-- What you would add next
-- Anything a mentor should look at in review
-
-This is part of documenting the learning process — your README is linked from
-your PR, and the leads add the game to `docs/PROGRESS.md`.
-
-## 7. Open a pull request
+## 6. Open a pull request
 
 1. Create a branch: `git switch -c game/my-game-yourname`
-2. Commit in small pieces, e.g. `feat(game): add my-game cabinet`
+2. Commit in small pieces, e.g. `feat(game): add my-game`
 3. Push and open a PR using the repository template
-4. Fill in the checklist, attach a phone-width screenshot, and tag a lead for
-   review
-5. Once merged, GitHub Actions deploys the arcade automatically — your cabinet
-   is live in about a minute.
+4. Fill in the checklist and add a phone screenshot — a mentor or maintainer
+   will review. For a `"wip"` launch, the review is mostly a sanity check that
+   the folder runs.
+5. Merge to `main` → GitHub Actions deploys the arcade in a minute or two.
+   Your game appears on the shelf (potentially with more backend/account tools
+   coming later on the FCS server).
 
-Stuck? That is normal. Open a **Learning task** or **Game idea** issue, ask in
-your PR, or read [`docs/LEARNING.md`](../../docs/LEARNING.md) and
+Stuck? Open a **Learning task** or **Game idea** issue, or read
+[`docs/LEARNING.md`](../../docs/LEARNING.md) and
 [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
